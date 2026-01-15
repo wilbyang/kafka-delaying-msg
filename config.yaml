@@ -1,0 +1,18 @@
+storage:
+  db_path: "./data/delayed.db"
+
+kafka:
+  brokers:
+    - "localhost:9092"
+  delay_topic: "delayed-messages"
+  consumer_group: "delayed-msg-group"
+
+scheduler:
+  executor_workers: 10
+  executor_queue_size: 1000
+  max_retry: 3
+  retry_backoff_ms: 1000
+  node_id: 0
+
+logging:
+  level: "info"

@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package delayedmsg;
+
+option go_package = "delaying-msg-go/internal/proto";
+
+message DelayedMessage {
+  string id = 1;
+  string target_topic = 2;
+  bytes payload = 3;
+  int64 delay_seconds = 4;
+  int64 create_time = 5;
+  int64 deliver_time = 6;
+  string original_key = 7;
+  map<string, string> headers = 8;
+}
